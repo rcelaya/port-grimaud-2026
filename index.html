@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Port Grimaud · Guía Familiar Julio 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sand: #f5efe6;
+    --clay: #c8a87a;
+    --terracotta: #c4623a;
+    --ocean: #1a5f7a;
+    --deep: #0d2e3e;
+    --cream: #fdf8f2;
+    --gold: #d4a853;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--deep); overflow-x: hidden; }
+
+  /* HERO */
+  .hero { position: relative; height: 100vh; min-height: 600px; display: grid; place-items: center; overflow: hidden; background: var(--deep); }
+  .hero-bg { position: absolute; inset: 0; overflow: hidden; }
+  .hero-bg > img { width: 100%; height: 100%; object-fit: cover; opacity: .5; animation: slowZoom 20s ease-in-out infinite alternate; display: block; }
+  .hero-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(160deg, rgba(13,46,62,.85) 0%, rgba(26,95,122,.55) 50%, rgba(196,98,58,.3) 100%); }
+  @keyframes slowZoom { from { transform: scale(1); } to { transform: scale(1.06); } }
+  .hero-content { position: relative; z-index: 2; text-align: center; color: white; padding: 2rem; animation: fadeUp .9s ease both; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-eyebrow { font-family: 'DM Mono', monospace; font-size: .75rem; letter-spacing: .25em; text-transform: uppercase; color: var(--clay); margin-bottom: 1.2rem; }
+  .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 8vw, 7rem); font-weight: 900; line-height: .95; margin-bottom: 1rem; }
+  .hero-title em { font-style: italic; color: var(--clay); }
+  .hero-subtitle { font-size: 1.1rem; font-weight: 300; color: rgba(255,255,255,.75); margin-bottom: 2.5rem; letter-spacing: .04em; }
+  .hero-meta { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
+  .hero-tag { font-family: 'DM Mono', monospace; font-size: .7rem; letter-spacing: .15em; text-transform: uppercase; padding: .5rem 1.2rem; border: 1px solid rgba(255,255,255,.3); border-radius: 100px; color: rgba(255,255,255,.8); }
+  .scroll-hint { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); color: rgba(255,255,255,.5); font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; font-family: 'DM Mono', monospace; display: flex; flex-direction: column; align-items: center; gap: .5rem; animation: bounce 2s ease infinite; }
+  .scroll-hint::after { content: ''; width: 1px; height: 40px; background: linear-gradient(to bottom, rgba(255,255,255,.5), transparent); }
+  @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(6px); } }
+
+  /* NAV */
+  .nav-strip { position: sticky; top: 0; z-index: 100; background: var(--deep); display: flex; overflow-x: auto; scrollbar-width: none; }
+  .nav-strip::-webkit-scrollbar { display: none; }
+  .nav-item { flex-shrink: 0; padding: .85rem 1.5rem; font-family: 'DM Mono', monospace; font-size: .68rem; letter-spacing: .15em; text-transform: uppercase; color: rgba(255,255,255,.5); cursor: pointer; transition: color .2s, border-color .2s; border-bottom: 2px solid transparent; white-space: nowrap; text-decoration: none; display: block; }
+  .nav-item:hover { color: var(--clay); border-color: var(--clay); }
+
+  /* LAYOUT */
+  section { padding: 6rem 0; } section[id] { scroll-margin-top: 50px; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+  .section-header { display: flex; align-items: flex-start; gap: 1.5rem; margin-bottom: 4rem; }
+  .section-number { font-family: 'Playfair Display', serif; font-size: 6rem; font-weight: 900; line-height: 1; color: var(--clay); opacity: .25; flex-shrink: 0; margin-top: -.5rem; }
+  .section-label { font-family: 'DM Mono', monospace; font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: var(--clay); margin-bottom: .5rem; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 700; line-height: 1.1; color: var(--deep); }
+  .section-desc { margin-top: .75rem; font-size: .95rem; font-weight: 300; color: #5a6a75; max-width: 50ch; line-height: 1.7; }
+
+  /* PHOTO GRID */
+  .photo-grid { display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-rows: 200px; gap: 1rem; margin-bottom: 3rem; }
+  .photo-card { position: relative; overflow: hidden; border-radius: 4px; cursor: pointer; text-decoration: none; display: block; }
+  .photo-card > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; display: block; }
+  .photo-card:hover > img { transform: scale(1.06); }
+  .photo-card .caption { position: absolute; bottom: 0; left: 0; right: 0; padding: 1.5rem 1rem .75rem; background: linear-gradient(to top, rgba(13,46,62,.85), transparent); color: white; font-size: .78rem; font-weight: 500; letter-spacing: .05em; transform: translateY(100%); transition: transform .3s ease; }
+  .photo-card:hover .caption { transform: translateY(0); }
+  .col-4 { grid-column: span 4; } .col-5 { grid-column: span 5; } .col-6 { grid-column: span 6; } .col-7 { grid-column: span 7; } .col-8 { grid-column: span 8; } .col-12 { grid-column: span 12; } .row-2 { grid-row: span 2; }
+
+  /* CARDS */
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.25rem; }
+  .card { background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 20px rgba(13,46,62,.06); transition: transform .25s, box-shadow .25s; display: flex; flex-direction: column; cursor: pointer; }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 8px 40px rgba(13,46,62,.14); }
+  .card-img { height: 200px; flex-shrink: 0; overflow: hidden; position: relative; }
+  .card-img > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s; display: block; }
+  .card:hover .card-img > img { transform: scale(1.07); }
+  .card-body { padding: 1.25rem; flex: 1; display: flex; flex-direction: column; }
+  .card-tag { font-family: 'DM Mono', monospace; font-size: .65rem; letter-spacing: .15em; text-transform: uppercase; color: var(--terracotta); margin-bottom: .4rem; }
+  .card-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--deep); margin-bottom: .5rem; }
+  .card-desc { font-size: .83rem; line-height: 1.6; color: #5a6a75; flex: 1; }
+  .card-footer { display: flex; align-items: center; gap: .5rem; padding: .75rem 1.25rem; border-top: 1px solid #f0eee9; background: #fdfaf6; flex-shrink: 0; }
+  .rating { font-family: 'DM Mono', monospace; font-size: .75rem; font-weight: 500; color: var(--gold); }
+  .price { font-family: 'DM Mono', monospace; font-size: .75rem; color: #8a9ba5; }
+  .badge { font-size: .65rem; font-weight: 500; padding: .2rem .6rem; border-radius: 100px; background: #e8f4ed; color: #2d7a4f; white-space: nowrap; }
+  .badge.adult { background: #fce8e0; color: #b84020; }
+  .maps-btn { margin-left: auto; font-size: .65rem; font-weight: 600; padding: .28rem .75rem; border-radius: 100px; background: var(--deep); color: white; text-decoration: none; letter-spacing: .08em; text-transform: uppercase; font-family: 'DM Mono', monospace; transition: background .2s; white-space: nowrap; }
+  .maps-btn:hover { background: var(--ocean); }
+
+  /* IMAGE FALLBACK — shown when photo doesn't load */
+  .card-img, .beach-card-img, .photo-card, .exc-card, .beach-hero {
+    background: var(--deep);
+  }
+  .card-img::before, .beach-card-img::before {
+    content: attr(data-emoji);
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem; z-index: 0;
+  }
+  .card-img > img, .beach-card-img > img { position: relative; z-index: 1; }
+  .card-dark { background: #0f2535; border: 1px solid rgba(255,255,255,.08); }
+  .card-dark .card-body { background: #0f2535; }
+  .card-dark .card-footer { background: #0d2033; border-color: rgba(255,255,255,.06); }
+  .card-dark .card-tag { color: var(--clay); }
+  .card-dark .card-title { color: white; }
+  .card-dark .card-desc { color: rgba(255,255,255,.5); }
+
+  /* BEACH */
+  .beach-hero { position: relative; border-radius: 12px; overflow: hidden; height: 420px; margin-bottom: 2rem; display: block; text-decoration: none; }
+  .beach-hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .beach-hero-overlay { position: absolute; inset: 0; background: linear-gradient(to right, rgba(13,46,62,.8) 0%, transparent 60%); display: flex; align-items: center; padding: 3rem; }
+  .beach-hero-text { max-width: 380px; color: white; }
+  .beach-hero-text h3 { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 900; line-height: 1.1; margin-bottom: .75rem; }
+  .beach-hero-text p { font-size: .9rem; font-weight: 300; opacity: .85; line-height: 1.6; }
+  .beach-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .beach-card { background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 12px rgba(13,46,62,.05); text-decoration: none; color: inherit; display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s; }
+  .beach-card:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(13,46,62,.12); }
+  .beach-card-img { height: 150px; overflow: hidden; position: relative; flex-shrink: 0; }
+  .beach-card-img > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s; display: block; }
+  .beach-card:hover .beach-card-img > img { transform: scale(1.05); }
+  .beach-card-body { padding: 1rem 1.25rem 1.25rem; border-left: 3px solid var(--ocean); flex: 1; }
+  .beach-name { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1rem; color: var(--deep); margin-bottom: .2rem; }
+  .beach-dist { font-family: 'DM Mono', monospace; font-size: .65rem; color: var(--clay); letter-spacing: .1em; text-transform: uppercase; margin-bottom: .4rem; }
+  .beach-desc { font-size: .8rem; color: #5a6a75; line-height: 1.55; }
+  .beach-stars { color: var(--gold); font-size: .8rem; margin-bottom: .2rem; }
+
+  /* EXCURSIONS */
+  .exc-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem; }
+  .exc-card { position: relative; border-radius: 12px; overflow: hidden; height: 380px; display: block; text-decoration: none; }
+  .exc-card > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s; display: block; }
+  .exc-card:hover > img { transform: scale(1.04); }
+  .exc-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(13,46,62,.9) 0%, transparent 55%); padding: 2rem; display: flex; flex-direction: column; justify-content: flex-end; color: white; }
+  .exc-label { font-family: 'DM Mono', monospace; font-size: .65rem; letter-spacing: .2em; color: var(--clay); margin-bottom: .5rem; text-transform: uppercase; }
+  .exc-title { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 900; margin-bottom: .5rem; }
+  .exc-desc { font-size: .85rem; opacity: .75; line-height: 1.5; }
+
+  /* MARKETS */
+  .market-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; }
+  .market-day { background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 12px rgba(13,46,62,.05); }
+  .market-day-header { background: var(--deep); color: white; padding: .6rem 1rem; font-family: 'DM Mono', monospace; font-size: .75rem; letter-spacing: .15em; text-transform: uppercase; }
+  .market-day-body { padding: .75rem 1rem; }
+  .market-entry { font-size: .82rem; color: #3a4f5c; padding: .3rem 0; border-bottom: 1px solid #f0eee9; line-height: 1.4; }
+  .market-entry:last-child { border: none; }
+  .market-star { color: var(--gold); }
+
+  /* PRACTICAL */
+  .practical { background: var(--deep); color: white; padding: 5rem 0; }
+  .practical .section-title { color: white; }
+  .tips-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .tip-card { border: 1px solid rgba(255,255,255,.1); border-radius: 8px; padding: 1.5rem; transition: border-color .25s, background .25s; text-decoration: none; display: block; color: inherit; }
+  .tip-card:hover { border-color: var(--clay); background: rgba(200,168,122,.06); }
+  .tip-icon { font-size: 1.8rem; margin-bottom: .75rem; }
+  .tip-title { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: white; margin-bottom: .5rem; }
+  .tip-desc { font-size: .8rem; color: rgba(255,255,255,.55); line-height: 1.6; }
+
+  /* DIVIDER */
+  .divider { display: flex; align-items: center; gap: 1.5rem; margin: 2rem 0; }
+  .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: rgba(200,168,122,.3); }
+  .divider-text { font-family: 'DM Mono', monospace; font-size: .65rem; letter-spacing: .2em; text-transform: uppercase; color: var(--clay); white-space: nowrap; }
+
+  /* ALERT */
+  .alert { background: #fff7ed; border: 1px solid #fcd9aa; border-radius: 8px; padding: 1rem 1.25rem; margin-bottom: 1.5rem; display: flex; gap: .75rem; align-items: flex-start; font-size: .85rem; color: #7c4a08; line-height: 1.5; }
+  .alert-icon { font-size: 1.1rem; flex-shrink: 0; }
+
+  /* FOOTER */
+  footer { background: #07191f; color: rgba(255,255,255,.35); text-align: center; padding: 2rem; font-family: 'DM Mono', monospace; font-size: .7rem; letter-spacing: .1em; }
+  footer span { color: var(--clay); }
+
+  /* FADE IN */
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+  .fade-in.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 768px) {
+    .col-4, .col-5, .col-7, .col-8 { grid-column: span 12; }
+    .section-number { font-size: 3.5rem; }
+    .beach-grid, .exc-duo { grid-template-columns: 1fr; }
+    .beach-hero { height: 300px; }
+    .beach-hero-overlay { padding: 1.5rem; }
+    .beach-hero-text h3 { font-size: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1534008897995-27a23e859048?w=1800&q=80" alt="" onerror="this.style.opacity=0" loading="lazy">
+  </div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Guía Familiar · Julio 2026</p>
+    <h1 class="hero-title">Port<br><em>Grimaud</em></h1>
+    <p class="hero-subtitle">La Venecia de la Provenza · Golfo de Saint-Tropez · Côte d'Azur</p>
+    <div class="hero-meta">
+      <span class="hero-tag">2 Semanas</span>
+      <span class="hero-tag">4 Niños · 3–7 años</span>
+      <span class="hero-tag">Résidence Saint-Pierre</span>
+      <span class="hero-tag">28 Jun – 12 Jul</span>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- NAV -->
+<nav class="nav-strip">
+  <a class="nav-item" href="#restaurantes" onclick="event.preventDefault();document.getElementById('restaurantes').scrollIntoView({behavior:'smooth',block:'start'});return false;">Restaurantes</a>
+  <a class="nav-item" href="#playas" onclick="event.preventDefault();document.getElementById('playas').scrollIntoView({behavior:'smooth',block:'start'});return false;">Playas</a>
+  <a class="nav-item" href="#ninos" onclick="event.preventDefault();document.getElementById('ninos').scrollIntoView({behavior:'smooth',block:'start'});return false;">Para Niños</a>
+  <a class="nav-item" href="#adultos" onclick="event.preventDefault();document.getElementById('adultos').scrollIntoView({behavior:'smooth',block:'start'});return false;">Solo Adultos</a>
+  <a class="nav-item" href="#excursiones" onclick="event.preventDefault();document.getElementById('excursiones').scrollIntoView({behavior:'smooth',block:'start'});return false;">Excursiones</a>
+  <a class="nav-item" href="#mercados" onclick="event.preventDefault();document.getElementById('mercados').scrollIntoView({behavior:'smooth',block:'start'});return false;">Mercados</a>
+  <a class="nav-item" href="#practico" onclick="event.preventDefault();document.getElementById('practico').scrollIntoView({behavior:'smooth',block:'start'});return false;">Info Práctica</a>
+</nav>
+
+<!-- ═══ 01 RESTAURANTES ═══ -->
+<section id="restaurantes">
+<div class="container">
+  <div class="section-header fade-in">
+    <div class="section-number">01</div>
+    <div>
+      <p class="section-label">Dónde comer</p>
+      <h2 class="section-title">Restaurantes</h2>
+      <p class="section-desc">Julio es alta temporada absoluta. Reserva con 1–2 días de antelación y elige el turno de las 19h con niños. La mayoría ofrece menú enfants (€10–15).</p>
+    </div>
+  </div>
+
+  <div class="photo-grid fade-in">
+    <a class="photo-card col-7 row-2" href="https://www.google.com/maps/search/restaurantes+Port+Grimaud/@43.2715,6.5826,15z" target="_blank">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&q=80" alt="" onerror="this.style.opacity=0" loading="lazy">
+      <div class="caption">Terrazas frente a los canales de Port Grimaud</div>
+    </a>
+    <a class="photo-card col-5" href="https://www.google.com/maps/place/Pizza+Leone/@43.2714,6.5826,17z" target="_blank">
+      <img src="https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f?w=600&q=80" alt="" onerror="this.style.opacity=0" loading="lazy">
+      <div class="caption">Pizza LEONE · ★ 4.5 Google</div>
+    </a>
+    <a class="photo-card col-5" href="https://www.google.com/maps/search/Pasta+e+Via+Port+Grimaud" target="_blank">
+      <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=600&q=80" alt="" onerror="this.style.opacity=0" loading="lazy">
+      <div class="caption">Pasta e Via · Napolitano familiar</div>
+    </a>
+  </div>
+
+  <div class="divider"><span class="divider-text">Con niños</span></div>
+
+  <div class="cards fade-in">
+
+    <div class="card" data-href="https://www.google.com/maps/place/Pizza+Leone,+Port+Grimaud">
+      <div class="card-img"><img src="https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f?w=600&q=80" alt="" onerror="this.style.opacity=0" loading="lazy">
+      </div>
+      <div class="card-body">
+        <p class="card-tag">Port Grimaud · 5 min · 4 km</p>
+        <h3 class="card-title">Pizza LEONE</h3>
+        <p class="card-desc">El mejor pizzero del pueblo. Karl recibe familias con atención especial. Horno de leña, masa napolitana auténtica.</p>
+      </div>
+      <div class="card-footer">
+        <span class="rating">★ 4.5</span>
+        <span class="price">€€</span>
+        <span class="badge">Niños ✓</span>
+        <a class="maps-btn" href="https://www.google.com/maps/search/Pizza+Leone+Port+Grimaud" target="_blank" onclick="event.stopPropagation()">Maps ↗</a>
+      </div>
+    </div>
+
+    <div class="card" data-href="https://www.google.com/maps/search/Pasta+e+Via+Port+Grimaud">
+      <div class="card-img"><img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=600&q=80" alt="" onerror="this.style.opacity=0" loading="lazy">
+      </div>
+      <div class="card-body">
+        <p class="card-tag">Port Grimaud · 5 min · 4 km</p>
+        <h3 class="card-title">Pasta e Via</h3>
+        <p class="card-desc">Familiar napolitano con pasta fresca, terraza sobre el canal y tiramisú casero. El carrito no es problema.</p>
+      </div>
+      <div class="card-footer">
+        <span class="rating">★ 4.3</span>
+        <span class="price">€€–€€€</span>
+        <span class="badge">Niños ✓</span>
+        <a class="maps-btn" href="https://www.google.com/maps/search/Pasta+e+Via+Port+Grimaud" target="_blank" onclick="event.stopPropagation()">Maps ↗</a>
+      </div>
+    </div>
+
+    <div class="card" data-href="https://www.google.com/maps/search/Don+Peppe+Pizzeria+Port+Grimaud">
+      <div class="card-img"><img src="https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=600&q=80" alt="" onerror="this.style.opacity=0" loading="lazy">
+      </div>
+      <div class="card-body">
+        <p class="card-tag">Port Grimaud · 5 min · 4 km</p>
+        <h3 class="card-title">Don Peppe Pizzeria</h3>
+        <p class="card-desc">Certificación AVPN napolitana. Los niños ven pasar los barcos desde la terraza del canal mientras esperan la pizza.</p>
+      </div>
+      <div class="card-footer">
+        <span class="rating">★ 4.4</span>
+        <span class="price">€€</span>
+        <span class="badge">Niños ✓</span>
+        <a class="maps-btn" href="https://www.google.com/maps/search/Don+Peppe+Port+Grimaud" target="_blank" onclick="event.stopPropagation()">Maps ↗</a>
+      </div>
+    </div>
+
+    <div class="card" data-href="https://www.google.com/maps/search/La+Pirogue+Plage+Grimaud">
+      <div class="card-img"><img src="https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=600&q=80" alt="" onerror="this.style.opacity=0" loading="lazy">
+      </div>
+      <div class="card-body">
+        <p class="card-tag">Playa Grimaud · 8 min · 5 km</p>
+        <h3 class="card-title">La Pirogue Plage</h3>
+        <p class="card-desc">Comer con los pies en la arena mientras los niños juegan en la orilla. Vistas directas a Saint-Tropez.</p>
+      </div>
+      <div class="card-footer">
+        <span class="rating">★ 4.0</span>
+        <span class="price">€€</span>
+        <span class="badge">Niños ✓</span>
+        <a class="maps-btn" href="https://www.google.com/maps/search/La+Pirogue+Plage+Grimaud" target="_blank" onclick="event.stopPropagation()">Maps ↗</a>
+      </div>
+    </div>
+
+    <div class="card" data-href="https://www.google.com/maps/search/La+Maison+Bleue+Sainte-Maxime">
+      <div class="card-img"><img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=600&q=80" alt="" onerror="this.style.opacity=0" loading="lazy">
+      </div>
+      <div class="card-body">
+        <p class="card-tag">Sainte-Maxime · 13 min · 11 km</p>
+        <h3 class="card-title">La Maison Bleue</h3>
+        <p class="card-desc">40 años de cocina provenzal familiar. Tronas disponibles, servicio rápido con niños. "Siempre hemos sido jóvenes".</p>
+      </div>
+      <div class="card-footer">
+        <span class="rating">★ 4.6</span>
+        <span class="price">€€</span>
+        <span class="badge">Niños ✓</span>
+        <a class="maps-btn" href="https://www.google.com/maps/search/La+Maison+Bleue+Sainte-Maxime" target="_blank" onclick="event.stopPropagation()">Maps ↗</a>
+      </div>
+    </div>
+
+    <div class="card" data-href="https://www.google.com/maps/search/De+la+Terre+au+Vin+Cogolin">
+      <div class="card-img"><img src="https://images.unsplash.com/photo-1551782450-17144efb9c50?w=600&q=80" alt="" onerror="this.style.opacity=0" loading="lazy">
+      </div>
+      <div class="card-body">
+        <p class="card-tag">Cogolin · 5 min · 3 km</p>
+        <h3 class="card-title">De la Terre au Vin</h3>
+        <p class="card-desc">El mejor valorado de Cogolin. Cocina de temporada, terraza frente a la iglesia. Lejos del bullicio turístico.</p>
+      </div>
+      <div class="card-footer">
+        <span class="rating">★ 4.7</span>
+        <span class="price">€€</span>
+        <span class="badge">Niños ✓</span>
+        <a class="maps-btn" href="https://www.google.com/maps/search/De+la+Terre+au+Vin+Cogolin" target="_blank" onclick="event.stopPropagation()">Maps ↗</a>
+      </div>
+    </div>
+
+    <div class="card" data-href="https://www.google.com/maps/search/Le+Vieux+Gassin+restaurant">
+      <div class="card-img"><img src="https://images.unsplash.com/photo-1493770348161-369560ae357d?w=600&q=80" alt="" onerror="this.style.opacity=0" loading="lazy">
+      </div>
+      <div class="card-body">
+        <p class="card-tag">Gassin · 13 min · 10 km</p>
+        <h3 class="card-title">Le Vieux Gassin</h3>
+        <p class="card-desc">Vistas espectaculares al Golfo, menú €45. Gassin es "Plus Beau Village de France" — paseo incluido.</p>
+      </div>
+      <div class="card-footer">
+        <span class="rating">★ 4.6</span>
+        <span class="price">€€–€€€</span>
+        <span class="badge">Niños ✓</span>
+        <a class="maps-btn" href="https://www.google.com/maps/search/restaurant+Gassin+vue+golfe" target="_blank" onclick="event.stopPropagation()">Maps ↗</a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="divider" style="margin-top:3rem"><span class="divider-text">Solo adultos · Contratar canguro</span></div>
+
+  <div class="cards fade-in">
+
+    <div class="card card-dark" data-href="https://www.google.com/maps/search/Les+Santons+Grimaud+restaurant">
+      <div class="card-img"><img src="https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?w=600&q=80" alt="" onerror="this.style.opacity=0" loading="lazy">
+      </div>
+      <div class="card-body">
+        <p class="card-tag">Grimaud Village · 7 min · 3 km</p>
+        <h3 class="card-title">Les Santons</h3>
+        <p class="card-desc">Gault & Millau 2 Toques. Jardín con terraza, 3ª generación familiar, referenciado en Michelin. La mejor cena gastronómica a precio razonable.</p>
+      </div>
+      <div class="card-footer">
+        <span class="rating">★ 4.8</span>
+        <span class="price" style="color:rgba(255,255,255,.4)">€€€</span>
+        <span class="badge adult">Solo adultos</span>
+        <a class="maps-btn" href="https://www.google.com/maps/search/Les+Santons+Grimaud" target="_blank" onclick="event.stopPropagation()">Maps ↗</a>
+      </div>
+    </div>
+
+    <div class="card card-dark" data-href="https://www.google.com/maps/search/La+Table+du+Mareyeur+Port+Grimaud">
+      <div class="card-img"><img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=600&q=80" alt="" onerror="this.style.opacity=0" loading="lazy">
+      </div>
+      <div class="card-body">
+        <p class="card-tag">Port Grimaud · 5 min · 4 km</p>
+        <h3 class="card-title">La Table du Mareyeur</h3>
+        <p class="card-desc">El restaurante premium de Port Grimaud desde 1989. Pescado fresco del día. La cena más romántica sin salir del pueblo.</p>
+      </div>
+      <div class="card-footer">
+        <span class="rating">★ 4.5</span>
+        <span class="price" style="color:rgba(255,255,255,.4)">€€€–€€€€</span>
+        <span class="badge adult">Solo adultos</span>
+        <a class="maps-btn" href="https://www.google.com/maps/search/Table+du+Mareyeur+Port+Grimaud" target="_blank" onclick="event.stopPropagation()">Maps ↗</a>
+      </div>
+    </div>
+
+    <div class="card card-dark" data-href="https://www.google.com/maps/search/La+Verdoyante+Gassin">
+      <div class="card-img"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80" alt="" onerror="this.style.opacity=0" loading="lazy">
+      </div>
+      <div class="card-body">
+        <p class="card-tag">Gassin · 13 min · 10 km</p>
+        <h3 class="card-title">La Verdoyante</h3>
+        <p class="card-desc">Terraza de viñedo con vistas panorámicas. Bouillabaisse legendaria (encargar 24h antes). Seleccionado en Michelin.</p>
+      </div>
+      <div class="card-footer">
+        <span class="rating">★ 4.5</span>
+        <span class="price" style="color:rgba(255,255,255,.4)">€€€</span>
+        <span class="badge adult">Solo adultos</span>
+        <a class="maps-btn" href="https://www.google.com/maps/search/La+Verdoyante+Gassin+restaurant" target="_blank" onclick="event.stopPropagation()">Maps ↗</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- ═══ 02 PLAYAS ═══ -->
+<section id="playas" style="background:var(--sand);padding:6rem 0">
+<div class="container">
+  <div class="section-header fade-in">
+    <div class="section-number">02</div>
+    <div>
+      <p class="section-label">Sol y agua</p>
+      <h2 class="section-title">Las mejores playas</h2>
+      <p class="section-desc">El Golfo de Saint-Tropez tiene las aguas más calmadas de la Riviera. Temperatura en julio: 23–26°C. Llega antes de las 10h.</p>
+    </div>
+  </div>
+
+  <a class="beach-hero fade-in" href="https://www.google.com/maps/search/Plage+Port+Grimaud/@43.2715,6.5826,15z" target="_blank">
+    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1400&q=80" alt="" onerror="this.style.opacity=0" loading="lazy">
+    <div class="beach-hero-overlay">
+      <div class="beach-hero-text">
+        <h3>Playa de Port Grimaud</h3>
+        <p>Tu playa de diario. Arena fina, agua poco profunda, socorristas 10h–19h, parque infantil en la orilla y alquiler de pedalós. A 7 min en coche (4.7 km) desde la residencia.</p>
+        <div style="margin-top:1rem;font-family:'DM Mono',monospace;font-size:.75rem;color:var(--clay)">★ 4.2 Google · +420 reseñas · Acceso peatonal</div>
+      </div>
+    </div>
+  </a>
+
+  <div class="beach-grid fade-in">
+
+    <a class="beach-card" href="https://www.google.com/maps/search/Plage+du+Debarquement+La+Croix-Valmer" target="_blank">
+      <div class="beach-card-img"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80" alt="" onerror="this.style.opacity=0" loading="lazy">
+      </div>
+      <div class="beach-card-body">
+        <div class="beach-stars">★★★★★</div>
+        <div class="beach-name">Plage du Débarquement</div>
+        <div class="beach-dist">La Croix-Valmer · 17 min · 14 km</div>
+        <p class="beach-desc">La MEJOR para niños de 3–4 años. Agua cristalina, sin oleaje, fondo arenoso. Socorristas y sillas (€12–16/día).</p>
+      </div>
+    </a>
+
+    <a class="beach-card" href="https://www.google.com/maps/search/Plage+de+Gigaro+La+Croix-Valmer" target="_blank">
+      <div class="beach-card-img"><img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?w=600&q=80" alt="" onerror="this.style.opacity=0" loading="lazy">
+      </div>
+      <div class="beach-card-body">
+        <div class="beach-stars">★★★★★</div>
+        <div class="beach-name">Plage de Gigaro</div>
+        <div class="beach-dist">La Croix-Valmer · 19 min · 15 km</div>
+        <p class="beach-desc">500m de arena dorada en bahía protegida. Bandera Azul. SPAR al final. Inicio del sendero Cap Lardier.</p>
+      </div>
+    </a>
+
+    <a class="beach-card" href="https://www.google.com/maps/search/Plage+de+la+Nartelle+Sainte-Maxime" target="_blank">
+      <div class="beach-card-img"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80" alt="" onerror="this.style.opacity=0" loading="lazy">
+      </div>
+      <div class="beach-card-body">
+        <div class="beach-stars">★★★★☆</div>
+        <div class="beach-name">Plage de la Nartelle</div>
+        <div class="beach-dist">Sainte-Maxime · 17 min · 15 km</div>
+        <p class="beach-desc">800m de arena fina. Aparcamiento GRATUITO. Mahi Plage tiene parque infantil. Ideal para días de semana.</p>
+      </div>
+    </a>
+
+    <a class="beach-card" href="https://www.google.com/maps/search/Plage+des+Canoubiers+Saint-Tropez" target="_blank">
+      <div class="beach-card-img"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80" alt="" onerror="this.style.opacity=0" loading="lazy">
+      </div>
+      <div class="beach-card-body">
+        <div class="beach-stars">★★★★☆</div>
+        <div class="beach-name">Plage des Canoubiers</div>
+        <div class="beach-dist">Saint-Tropez · 14 min coche</div>
+        <p class="beach-desc">Cala tranquila con plataforma flotante que los niños de 7 años adorarán para saltar. Aparcamiento gratuito.</p>
+      </div>
+    </a>
+
+    <a class="beach-card" href="https://www.google.com/maps/search/Plage+de+Pampelonne+Ramatuelle" target="_blank">
+      <div class="beach-card-img"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80" alt="" onerror="this.style.opacity=0" loading="lazy">
+      </div>
+      <div class="beach-card-body">
+        <div class="beach-stars">★★★★★</div>
+        <div class="beach-name">Pampelonne</div>
+        <div class="beach-dist">Ramatuelle · 19 min · 15 km</div>
+        <p class="beach-desc">La playa icónica de 4.5 km. Para los mayores: extremo sur (Bonne Terrasse). Presupuesto €100–200/día.</p>
+      </div>
+    </a>
+
+    <a class="beach-card" href="https://www.google.com/maps/search/Plage+des+Cigales+Port+Grimaud" target="_blank">
+      <div class="beach-card-img"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80" alt="" onerror="this.style.opacity=0" loading="lazy">
+      </div>
+      <div class="beach-card-body">
+        <div class="beach-stars">★★★★☆</div>
+        <div class="beach-name">Plage des Cigales</div>
+        <div class="beach-dist">Port Grimaud · 5 min · 4 km</div>
+        <p class="beach-desc">Pequeña cala junto a un faro y puente de piedra. Nunca saturada. Acceso por carril bici desde la residencia.</p>
+      </div>
+    </a>
+
+  </div>
+
+  <div style="margin-top:2rem" class="fade-in">
+    <div class="alert">
+      <span class="alert-icon">🦟</span>
+      <span><strong>Aviso mosquitos:</strong> Port Grimaud fue construido sobre pantanos. Los canales crean condiciones ideales para mosquitos en julio. Trae repelente icaridina para los niños de 3–4 años, enchufes repelentes y considera mosquiteras. Activos al amanecer y anochecer.</span>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══ 03 NIÑOS ═══ -->
+<section id="ninos">
+<div class="container">
+  <div class="section-header fade-in">
+    <div class="section-number">03</div>
+    <div>
+      <p class="section-label">Planes con los peques</p>
+      <h2 class="section-title">Actividades para niños</h2>
+      <p class="section-desc">Para edades 3 a 7 años. Ordenadas por impacto y diversión garantizada.</p>
+    </div>
+  </div>
+
+  <div class="photo-grid fade-in">
+    <a class="photo-card col-4 row-2" href="https://www.google.com/maps/search/Aqualand+Sainte-Maxime" target="_blank">
+      <img src="https://images.unsplash.com/photo-1596464716127-f2a82984de30?w=600&q=80" alt="" onerror="this.style.opacity=0" loading="lazy">
+      <div class="caption">Aqualand · Sainte-Maxime · desde 3 años · ★ 4.0</div>
+    </a>
+    <a class="photo-card col-4" href="https://www.google.com/maps/search/barcas+electricas+canales+Port+Grimaud" target="_blank">
+      <img src="https://images.unsplash.com/photo-1597423244036-ef5020e83f3c?w=600&q=80" alt="" onerror="this.style.opacity=0" loading="lazy">
+      <div class="caption">Barcas eléctricas · Canales de Port Grimaud</div>
+    </a>
+    <a class="photo-card col-4" href="https://www.google.com/maps/search/Azur+Park+Gassin" target="_blank">
+      <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=600&q=80" alt="" onerror="this.style.opacity=0" loading="lazy">
+      <div class="caption">Azur Park · Gassin · Entrada gratis · Nocturno</div>
+    </a>
+    <a class="photo-card col-8" href="https://www.google.com/maps/search/Aventure+Famille+Sainte-Maxime" target="_blank">
+      <img src="https://images.unsplash.com/photo-1551966775-a4ddc8df052b?w=900&q=80" alt="" onerror="this.style.opacity=0" loading="lazy">
+      <div class="caption">Aventure Famille · Sainte-Maxime · desde 3 años · ★ 4.8</div>
+    </a>
+  </div>
+
+  <div class="cards fade-in" style="margin-top:2rem">
+
+    <div class="card" data-href="https://www.google.com/maps/search/Aqualand+Sainte-Maxime">
+      <div class="card-img"><img src="https://images.unsplash.com/photo-1596464716127-f2a82984de30?w=600&q=80" alt="" onerror="this.style.opacity=0" loading="lazy">
+      </div>
+      <div class="card-body">
+        <p class="card-tag">Sainte-Maxime · 15 min · 13 km</p>
+        <h3 class="card-title">Aqualand Sainte-Maxime</h3>
+        <p class="card-desc">Zonas específicas para menores de 1.40m. Piscina de olas. Adultos €32, niños 3–10 €25, menores de 3 gratis.</p>
+      </div>
+      <div class="card-footer">
+        <span class="rating">★ 4.0</span>
+        <span class="price">10h–19h</span>
+        <span class="badge">Todas las edades</span>
+        <a class="maps-btn" href="https://www.google.com/maps/search/Aqualand+Sainte-Maxime" target="_blank" onclick="event.stopPropagation()">Maps ↗</a>
+      </div>
+    </div>
+
+    <div class="card" data-href="https://www.google.com/maps/search/Les+Coches+eau+Port+Grimaud+canal">
+      <div class="card-img"><img src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=600&q=80" alt="" onerror="this.style.opacity=0" loading="lazy">
+      </div>
+      <div class="card-body">
+        <p class="card-tag">Port Grimaud · 5 min · 4 km</p>
+        <h3 class="card-title">Barcas eléctricas · Canales</h3>
+        <p class="card-desc">Alquila tu propia barca sin licencia. €20–30 / 30 min. Los niños lo piden repetir todos los días sin excepción.</p>
+      </div>
+      <div class="card-footer">
+        <span class="rating">★ 4.4</span>
+        <span class="price">€20–30 / 30min</span>
+        <span class="badge">Todas las edades</span>
+        <a class="maps-btn" href="https://www.google.com/maps/search/location+bateaux+electriques+Port+Grimaud" target="_blank" onclick="event.stopPropagation()">Maps ↗</a>
+      </div>
+    </div>
+
+    <div class="card" data-href="https://www.google.com/maps/search/Bateaux+Verts+Port+Grimaud+ferry">
+      <div class="card-img"><img src="https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?w=600&q=80" alt="" onerror="this.style.opacity=0" loading="lazy">
+      </div>
+      <div class="card-body">
+        <p class="card-tag">Port Grimaud · 5 min · 4 km</p>
+        <h3 class="card-title">Ferry Bateaux Verts</h3>
+        <p class="card-desc">20 min de travesía a Saint-Tropez. Evita el tráfico de julio. Adultos €17.30, niños 4–11 €9.70, menores de 3 gratis.</p>
+      </div>
+      <div class="card-footer">
+        <span class="rating">★ 4.2</span>
+        <span class="price">Salidas frecuentes</span>
+        <span class="badge">Todas las edades</span>
+        <a class="maps-btn" href="https://www.google.com/maps/search/Bateaux+Verts+embarcadero+Port+Grimaud" target="_blank" onclick="event.stopPropagation()">Maps ↗</a>
+      </div>
+    </div>
+
+    <div class="card" data-href="https://www.google.com/maps/search/Aventure+Famille+Sainte-Maxime+accrobranche">
+      <div class="card-img"><img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&q=80" alt="" onerror="this.style.opacity=0" loading="lazy">
+      </div>
+      <div class="card-body">
+        <p class="card-tag">Sainte-Maxime · 15 min · 13 km</p>
+        <h3 class="card-title">Aventure Famille</h3>
+        <p class="card-desc">Parque de árboles desde 3 años. Redes aéreas de 75m² sin arnés. 305 reseñas, el mejor valorado de la zona entera.</p>
+      </div>
+      <div class="card-footer">
+        <span class="rating">★ 4.8</span>
+        <span class="price">€17–21</span>
+        <span class="badge">Desde 3 años</span>
+        <a class="maps-btn" href="https://www.google.com/maps/search/Aventure+Famille+Sainte-Maxime" target="_blank" onclick="event.stopPropagation()">Maps ↗</a>
+      </div>
+    </div>
+
+    <div class="card" data-href="https://www.google.com/maps/search/Azur+Park+Gassin+parc+attractions">
+      <div class="card-img"><img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=600&q=80" alt="" onerror="this.style.opacity=0" loading="lazy">
+      </div>
+      <div class="card-body">
+        <p class="card-tag">Gassin · 7 min · 5 km</p>
+        <h3 class="card-title">Azur Park</h3>
+        <p class="card-desc">Abre a las 20h. Entrada gratis, €3–5 por atracción. 15 atracciones infantiles, 2 minigolfs. El ritual de las noches de verano.</p>
+      </div>
+      <div class="card-footer">
+        <span class="rating">★ 4.0</span>
+        <span class="price">Entrada gratis</span>
+        <span class="badge">Todas las edades</span>
+        <a class="maps-btn" href="https://www.google.com/maps/search/Azur+Park+Gassin" target="_blank" onclick="event.stopPropagation()">Maps ↗</a>
+      </div>
+    </div>
+
+    <div class="card" data-href="https://www.google.com/maps/search/Village+des+Tortues+Carnoules+Tortupole">
+      <div class="card-img"><img src="https://images.unsplash.com/photo-1533743983669-94fa5c4338ec?w=600&q=80" alt="" onerror="this.style.opacity=0" loading="lazy">
+      </div>
+      <div class="card-body">
+        <p class="card-tag">Carnoules · 46 min · 39 km</p>
+        <h3 class="card-title">Tortupôle · Village des Tortues</h3>
+        <p class="card-desc">1,800+ tortugas de 50+ especies en 2 hectáreas. Adultos ~€14, niños ~€10, menores de 4 gratis. Los niños quedan fascinados.</p>
+      </div>
+      <div class="card-footer">
+        <span class="rating">★ 4.5</span>
+        <span class="price">~€14 adultos</span>
+        <span class="badge">Desde 3 años</span>
+        <a class="maps-btn" href="https://www.google.com/maps/search/Village+Tortues+Carnoules" target="_blank" onclick="event.stopPropagation()">Maps ↗</a>
+      </div>
+    </div>
+
+    <div class="card" data-href="https://www.google.com/maps/search/Petit+Train+Touristique+Grimaud">
+      <div class="card-img"><img src="https://images.unsplash.com/photo-1630839437035-dac17da580d0?w=600&q=80" alt="" onerror="this.style.opacity=0" loading="lazy">
+      </div>
+      <div class="card-body">
+        <p class="card-tag">Port Grimaud · 5 min · 4 km</p>
+        <h3 class="card-title">Le Petit Train de Grimaud</h3>
+        <p class="card-desc">50 min narrado entre Port Grimaud y el castillo medieval. Adultos €10, niños €6. Baja en el castillo y toma el siguiente tren de vuelta.</p>
+      </div>
+      <div class="card-footer">
+        <span class="rating">★ 4.2</span>
+        <span class="price">€10 / €6 niños</span>
+        <span class="badge">Todas las edades</span>
+        <a class="maps-btn" href="https://www.google.com/maps/search/Petit+Train+Grimaud+Provence" target="_blank" onclick="event.stopPropagation()">Maps ↗</a>
+      </div>
+    </div>
+
+    <div class="card" data-href="https://www.google.com/maps/search/Ranch+La+Mene+Grimaud+ponies">
+      <div class="card-img"><img src="https://images.unsplash.com/photo-1474511320723-9a56873867b5?w=600&q=80" alt="" onerror="this.style.opacity=0" loading="lazy">
+      </div>
+      <div class="card-body">
+        <p class="card-tag">Grimaud · 10 min · 6 km</p>
+        <h3 class="card-title">Ranch La Mène</h3>
+        <p class="card-desc">Pony rides, granja con llamas y cerdos, trampolines y toboganes. Grill del rancho para comer. El plan de media mañana perfecto.</p>
+      </div>
+      <div class="card-footer">
+        <span class="rating">★ 4.5</span>
+        <span class="price">€15–25 / actividad</span>
+        <span class="badge">Desde 2 años</span>
+        <a class="maps-btn" href="https://www.google.com/maps/search/Ranch+La+Mene+Grimaud" target="_blank" onclick="event.stopPropagation()">Maps ↗</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- ═══ 04 ADULTOS ═══ -->
+<section id="adultos" style="background:var(--deep);padding:6rem 0">
+<div class="container">
+  <div class="section-header fade-in">
+    <div class="section-number" style="color:rgba(200,168,122,.25)">04</div>
+    <div>
+      <p class="section-label" style="color:var(--clay)">Para vosotros</p>
+      <h2 class="section-title" style="color:white">Bares y vida nocturna</h2>
+      <p class="section-desc" style="color:rgba(255,255,255,.5)">Port Grimaud es tranquilo por la noche. Para bares de verdad: Saint-Tropez en ferry. Canopy SkyBar es la mejor opción sin coger el barco.</p>
+    </div>
+  </div>
+
+  <div class="photo-grid fade-in">
+    <a class="photo-card col-6 row-2" href="https://www.google.com/maps/search/Canopy+SkyBar+Port+Grimaud+Prairies+de+la+Mer" target="_blank">
+      <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=800&q=80" alt="" onerror="this.style.opacity=0" loading="lazy">
+      <div class="caption">Canopy SkyBar · El único rooftop de la zona</div>
+    </a>
+    <a class="photo-card col-6" href="https://www.google.com/maps/search/Chateau+Saint-Maur+Grimaud+vins" target="_blank">
+      <img src="https://images.unsplash.com/photo-1559599101-f09722fb4948?w=600&q=80" alt="" onerror="this.style.opacity=0" loading="lazy">
+      <div class="caption">Château Saint-Maur · Cru Classé · Viñedo + DJ</div>
+    </a>
+    <a class="photo-card col-6" href="https://www.google.com/maps/search/Bar+du+Port+Saint-Tropez+quai+Suffren" target="_blank">
+      <img src="https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?w=600&q=80" alt="" onerror="this.style.opacity=0" loading="lazy">
+      <div class="caption">Puerto de Saint-Tropez · 20 min en ferry</div>
+    </a>
+  </div>
+
+  <div class="cards fade-in" style="margin-top:2rem">
+
+    <div class="card card-dark" data-href="https://www.google.com/maps/search/Canopy+SkyBar+Prairies+de+la+Mer+Port+Grimaud">
+      <div class="card-img"><img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=600&q=80" alt="" onerror="this.style.opacity=0" loading="lazy">
+      </div>
+      <div class="card-body">
+        <p class="card-tag">Port Grimaud · 5 min · 4 km</p>
+        <h3 class="card-title">Canopy SkyBar</h3>
+        <p class="card-desc">El único rooftop-bar de la zona. Vistas panorámicas a la Bahía de Saint-Tropez entre los árboles. DJs, cócteles creativos, finger food.</p>
+      </div>
+      <div class="card-footer">
+        <span class="rating">★ 4.3</span>
+        <span class="price" style="color:rgba(255,255,255,.4)">€€€</span>
+        <a class="maps-btn" href="https://www.google.com/maps/search/Canopy+SkyBar+Grimaud" target="_blank" onclick="event.stopPropagation()">Maps ↗</a>
+      </div>
+    </div>
+
+    <div class="card card-dark" data-href="https://www.google.com/maps/search/Chateau+Saint-Maur+Grimaud+winery+cave">
+      <div class="card-img"><img src="https://images.unsplash.com/photo-1559599101-f09722fb4948?w=600&q=80" alt="" onerror="this.style.opacity=0" loading="lazy">
+      </div>
+      <div class="card-body">
+        <p class="card-tag">Grimaud Village · 7 min · 3 km</p>
+        <h3 class="card-title">Château Saint-Maur</h3>
+        <p class="card-desc">Domaine Cru Classé. Terraza entre viñedos, degustaciones €12–30. Noches de verano con food trucks, bandas en directo y DJs.</p>
+      </div>
+      <div class="card-footer">
+        <span class="rating">★ 4.5</span>
+        <span class="price" style="color:rgba(255,255,255,.4)">€€</span>
+        <a class="maps-btn" href="https://www.google.com/maps/search/Chateau+Saint+Maur+Grimaud" target="_blank" onclick="event.stopPropagation()">Maps ↗</a>
+      </div>
+    </div>
+
+    <div class="card card-dark" data-href="https://www.google.com/maps/search/Bar+du+Port+Saint-Tropez">
+      <div class="card-img"><img src="https://images.unsplash.com/photo-1574096079513-d8259312b785?w=600&q=80" alt="" onerror="this.style.opacity=0" loading="lazy">
+      </div>
+      <div class="card-body">
+        <p class="card-tag">Saint-Tropez · 14 min · 11 km</p>
+        <h3 class="card-title">Bar du Port + Café de Paris</h3>
+        <p class="card-desc">Los dos iconos del puerto. Bar du Port: terraza de madera y cuero, DJ funky house. Café de Paris: velvet rojo, vistas a superyates.</p>
+      </div>
+      <div class="card-footer">
+        <span class="rating">★ 4.1 / 4.0</span>
+        <span class="price" style="color:rgba(255,255,255,.4)">€€€</span>
+        <a class="maps-btn" href="https://www.google.com/maps/search/Bar+du+Port+Cafe+de+Paris+Saint+Tropez" target="_blank" onclick="event.stopPropagation()">Maps ↗</a>
+      </div>
+    </div>
+
+    <div class="card card-dark" data-href="https://www.google.com/maps/search/Senequier+Saint-Tropez+port+bar">
+      <div class="card-img"><img src="https://images.unsplash.com/photo-1569529465841-dfecdab7503b?w=600&q=80" alt="" onerror="this.style.opacity=0" loading="lazy">
+      </div>
+      <div class="card-body">
+        <p class="card-tag">Saint-Tropez · 14 min · 11 km</p>
+        <h3 class="card-title">Sénéquier</h3>
+        <p class="card-desc">La institución. Terrazas rojas frente a la marina con la mejor vista de yates del mundo. Caro pero imprescindible al menos una noche.</p>
+      </div>
+      <div class="card-footer">
+        <span class="rating">★ 3.8</span>
+        <span class="price" style="color:rgba(255,255,255,.4)">€€€–€€€€</span>
+        <a class="maps-btn" href="https://www.google.com/maps/search/Senequier+Saint-Tropez" target="_blank" onclick="event.stopPropagation()">Maps ↗</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- ═══ 05 EXCURSIONES ═══ -->
+<section id="excursiones" style="background:var(--sand);padding:6rem 0">
+<div class="container">
+  <div class="section-header fade-in">
+    <div class="section-number">05</div>
+    <div>
+      <p class="section-label">Salir a explorar</p>
+      <h2 class="section-title">Excursiones de día</h2>
+      <p class="section-desc">Dos salidas largas son imprescindibles. El resto son medios días que combinan bien con playa por la mañana.</p>
+    </div>
+  </div>
+
+  <div class="exc-duo fade-in">
+    <a class="exc-card" href="https://www.google.com/maps/search/Gorges+du+Verdon+Lac+Sainte-Croix" target="_blank">
+      <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=900&q=80" alt="" onerror="this.style.opacity=0" loading="lazy">
+      <div class="exc-overlay">
+        <div class="exc-label">1h30–1h45 · Excursión completa</div>
+        <div class="exc-title">Gorges du Verdon</div>
+        <p class="exc-desc">Lago turquesa con cañón de 700m. Kayak familiar desde 2 años, pedalós, playas supervisadas. Lavanda en Valensole de camino.</p>
+      </div>
+    </a>
+    <a class="exc-card" href="https://www.google.com/maps/search/Ile+de+Porquerolles+ferry+Hyeres" target="_blank">
+      <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?w=900&q=80" alt="" onerror="this.style.opacity=0" loading="lazy">
+      <div class="exc-overlay">
+        <div class="exc-label">1h coche + 15min ferry · Excursión completa</div>
+        <div class="exc-title">Île de Porquerolles</div>
+        <p class="exc-desc">Isla sin coches con playas caribeñas. Bicis con silla infantil. Agua cristalina con fondo visible a 10m. Salir antes de las 9h.</p>
+      </div>
+    </a>
+  </div>
+
+  <div class="cards fade-in">
+
+    <div class="card" data-href="https://www.google.com/maps/search/Place+des+Lices+Saint-Tropez+marche">
+      <div class="card-img"><img src="https://images.unsplash.com/photo-1548802673-380ab8ebc7b7?w=600&q=80" alt="" onerror="this.style.opacity=0" loading="lazy">
+      </div>
+      <div class="card-body">
+        <p class="card-tag">Port Grimaud + 20 min ferry</p>
+        <h3 class="card-title">Saint-Tropez + Place des Lices</h3>
+        <p class="card-desc">Ferry + mercado bajo los plátanos + superyates + helado + Ciudadela (gratis menores de 12). Ir en martes o sábado.</p>
+      </div>
+      <div class="card-footer">
+        <span class="rating">Medio día</span>
+        <span class="price">Ferry €17.30</span>
+        <span class="badge">Todas las edades</span>
+        <a class="maps-btn" href="https://www.google.com/maps/search/Place+des+Lices+Saint+Tropez" target="_blank" onclick="event.stopPropagation()">Maps ↗</a>
+      </div>
+    </div>
+
+    <div class="card" data-href="https://www.google.com/maps/search/Chateau+Grimaud+village+medieval">
+      <div class="card-img"><img src="https://images.unsplash.com/photo-1548802673-380ab8ebc7b7?w=600&q=80" alt="" onerror="this.style.opacity=0" loading="lazy">
+      </div>
+      <div class="card-body">
+        <p class="card-tag">7 min · Jueves (mercado)</p>
+        <h3 class="card-title">Grimaud Village + Castillo</h3>
+        <p class="card-desc">Castillo medieval gratuito con vistas al Golfo. El Petit Train sube desde Port Grimaud. Mercado los jueves 8h–12h30.</p>
+      </div>
+      <div class="card-footer">
+        <span class="rating">Medio día</span>
+        <span class="price">Castillo gratuito</span>
+        <span class="badge">Todas las edades</span>
+        <a class="maps-btn" href="https://www.google.com/maps/search/Chateau+Grimaud" target="_blank" onclick="event.stopPropagation()">Maps ↗</a>
+      </div>
+    </div>
+
+    <div class="card" data-href="https://www.google.com/maps/search/Fragonard+parfumerie+Grasse+visite">
+      <div class="card-img"><img src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=600&q=80" alt="" onerror="this.style.opacity=0" loading="lazy">
+      </div>
+      <div class="card-body">
+        <p class="card-tag">1h 18 min · Día completo</p>
+        <h3 class="card-title">Grasse · Capital del Perfume</h3>
+        <p class="card-desc">Visita gratuita a la fábrica Fragonard cada 30 min. Combina con Cannes. Talleres de perfume mín. 8 años para los mayores.</p>
+      </div>
+      <div class="card-footer">
+        <span class="rating">Día completo</span>
+        <span class="price">Visita gratis</span>
+        <span class="badge">+7 años</span>
+        <a class="maps-btn" href="https://www.google.com/maps/search/Fragonard+Grasse+parfumerie" target="_blank" onclick="event.stopPropagation()">Maps ↗</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- ═══ 06 MERCADOS ═══ -->
+<section id="mercados">
+<div class="container">
+  <div class="section-header fade-in">
+    <div class="section-number">06</div>
+    <div>
+      <p class="section-label">Cada semana</p>
+      <h2 class="section-title">Mercados del Golfo</h2>
+      <p class="section-desc">El Mercado Nocturno del Lunes en Port Grimaud es mágico. Los martes y sábados en Saint-Tropez son los mejores mercados de la región.</p>
+    </div>
+  </div>
+
+  <div class="market-grid fade-in">
+    <div class="market-day">
+      <div class="market-day-header">Lunes</div>
+      <div class="market-day-body">
+        <div class="market-entry"><span class="market-star">★</span> Port Grimaud · Mercado Nocturno artesanal (17h–23h)</div>
+        <div class="market-entry">Sainte-Maxime · Patio Fleuri (mañana)</div>
+      </div>
+    </div>
+    <div class="market-day">
+      <div class="market-day-header">Martes</div>
+      <div class="market-day-body">
+        <div class="market-entry"><span class="market-star">★★</span> Saint-Tropez · Place des Lices (7h–13h)</div>
+      </div>
+    </div>
+    <div class="market-day">
+      <div class="market-day-header">Miércoles</div>
+      <div class="market-day-body">
+        <div class="market-entry">Cogolin · Place Victor Hugo (8h30–12h30)</div>
+        <div class="market-entry"><span class="market-star">★</span> Ramatuelle · Mercado Nocturno (18h–23h)</div>
+      </div>
+    </div>
+    <div class="market-day">
+      <div class="market-day-header">Jueves</div>
+      <div class="market-day-body">
+        <div class="market-entry"><span class="market-star">★</span> Port Grimaud · Mercado (8h–13h)</div>
+        <div class="market-entry"><span class="market-star">★</span> Grimaud Village · Mercado (8h–12h30)</div>
+        <div class="market-entry">Sainte-Maxime · Mercado (mañana)</div>
+      </div>
+    </div>
+    <div class="market-day">
+      <div class="market-day-header">Viernes</div>
+      <div class="market-day-body">
+        <div class="market-entry">Port Grimaud II (mañana)</div>
+        <div class="market-entry">Marines de Cogolin · frente al mar (verano)</div>
+      </div>
+    </div>
+    <div class="market-day">
+      <div class="market-day-header">Sábado</div>
+      <div class="market-day-body">
+        <div class="market-entry"><span class="market-star">★★</span> Saint-Tropez · Place des Lices (7h–13h)</div>
+        <div class="market-entry">Cogolin · Place de la République (mañana)</div>
+      </div>
+    </div>
+    <div class="market-day">
+      <div class="market-day-header">Domingo</div>
+      <div class="market-day-body">
+        <div class="market-entry">Port Grimaud · Mercado (8h–13h)</div>
+        <div class="market-entry">La Garde-Freinet (mañana)</div>
+        <div class="market-entry">Ramatuelle (mañana)</div>
+      </div>
+    </div>
+    <div class="market-day">
+      <div class="market-day-header">Cada tarde (Jun–Sep)</div>
+      <div class="market-day-body">
+        <div class="market-entry">Sainte-Maxime · Artesanos y Pintores (16h–23h)</div>
+        <div class="market-entry">Gassin · Noches de verano (desde mediados julio)</div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══ 07 PRACTICO ═══ -->
+<section class="practical" id="practico">
+<div class="container">
+  <div class="section-header fade-in">
+    <div class="section-number" style="color:rgba(200,168,122,.2)">07</div>
+    <div>
+      <p class="section-label" style="color:var(--clay)">Lo esencial</p>
+      <h2 class="section-title">Información práctica</h2>
+      <p class="section-desc" style="color:rgba(255,255,255,.5)">Supermercados, aparcamiento, farmacia y todo lo que necesitas saber antes de llegar.</p>
+    </div>
+  </div>
+
+  <div class="tips-grid fade-in">
+    <a class="tip-card" href="https://www.google.com/maps/search/Auchan+La+Foux+Gassin+supermarche" target="_blank">
+      <div class="tip-icon">🛒</div>
+      <h3 class="tip-title">Supermercados</h3>
+      <p class="tip-desc">Auchan La Foux (8 min, hipermercado). Intermarché Grimaud (4 km, el más cercano). Lidl Cogolin (económico). Supermarket Port (7 días). Utile dentro de Port Grimaud para urgencias.</p>
+    </a>
+    <a class="tip-card" href="https://www.google.com/maps/search/parking+Port+Grimaud+voiture" target="_blank">
+      <div class="tip-icon">🚗</div>
+      <h3 class="tip-title">Aparcamiento</h3>
+      <p class="tip-desc">Port Grimaud es peatonal. Aparca fuera y olvídate del coche. ~€3.70/h. Parking Les Terrasses: 30 min gratis. App Flowbird para pagar. Lanzaderas gratuitas 15 Jun–15 Sep.</p>
+    </a>
+    <a class="tip-card" href="https://www.google.com/maps/search/pharmacie+Port+Grimaud" target="_blank">
+      <div class="tip-icon">💊</div>
+      <h3 class="tip-title">Farmacia y Salud</h3>
+      <p class="tip-desc">Farmacia Port Grimaud en Place du Marché. Hospital en Gassin (8 km). SOS Médecins para visitas a domicilio. Trae repelente icaridina — los mosquitos son un problema real.</p>
+    </a>
+    <div class="tip-card" style="cursor:default">
+      <div class="tip-icon">🌡️</div>
+      <h3 class="tip-title">Clima en Julio</h3>
+      <p class="tip-desc">Máximas 29–30°C, mínimas 20°C. 18+ horas de luz diaria. Lluvia: menos del 10%. UV muy alto (8–10). SPF 50+ y camisetas UV para los niños son indispensables.</p>
+    </div>
+    <a class="tip-card" href="https://www.google.com/maps/search/embarcadere+ferry+Port+Grimaud+Saint-Tropez" target="_blank">
+      <div class="tip-icon">🚌</div>
+      <h3 class="tip-title">Transporte sin coche</h3>
+      <p class="tip-desc">Bus VarLib línea 7601 (Saint-Raphaël – Sainte-Maxime – Port Grimaud – Saint-Tropez). Ferry Bateaux Verts para Saint-Tropez. Navettes gratuitas del municipio Jun–Sep.</p>
+    </a>
+    <a class="tip-card" href="https://www.google.com/maps/search/Picard+Cogolin+surgeles" target="_blank">
+      <div class="tip-icon">🍕</div>
+      <h3 class="tip-title">Para la compra diaria</h3>
+      <p class="tip-desc">Boulangerie artisanale en Rue des Artisans (Port Grimaud). Picard en Cogolin para cenas rápidas de calidad. Utile Port Grimaud reparte a domicilio.</p>
+    </a>
+  </div>
+</div>
+</section>
+
+<footer>
+  <p>Guía preparada para la familia · <span>Port Grimaud · Julio 2026</span> · Résidence Saint-Pierre</p>
+  <p style="margin-top:.5rem;font-size:.6rem;opacity:.5">Datos basados en Google Reviews, TripAdvisor y fuentes locales · Reservar siempre con antelación en temporada alta</p>
+</footer>
+
+<script>
+  // Card click via data-href
+  document.addEventListener('click', function(e) {
+    const card = e.target.closest('[data-href]');
+    if (!card) return;
+    if (e.target.closest('a')) return; // let actual links work normally
+    window.open(card.dataset.href, '_blank');
+  });
+  document.querySelectorAll('[data-href]').forEach(el => el.style.cursor = 'pointer');
+
+  // Fade-in on scroll
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('visible');
+      e.target.querySelectorAll('.card,.beach-card,.market-day,.tip-card').forEach((c,i) => {
+        c.style.transitionDelay = i * 0.07 + 's';
+        c.classList.add('fade-in');
+        setTimeout(() => c.classList.add('visible'), 60);
+      });
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fade-in').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
